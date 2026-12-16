@@ -1,0 +1,44 @@
+ @media only screen and (min-width: 320px) and (max-width: 600px) {
+
+    body{
+        overflow: hidden;
+    }
+
+     header div {
+         width: 50%;
+     }
+
+     .bar,
+     .cros {
+         display: block;
+     }
+
+     .bar{
+        position: absolute;
+        right: 0px;
+     }
+
+     .cros {
+         position: absolute;
+         top: 12%;
+         left: 90px;
+         z-index: 999;
+     }
+
+     .menu>ul {
+         flex-direction: column;
+         position: absolute;
+         left: 0px;
+         top: 10%;
+         background-color: red;
+         max-width: 400px;
+         padding: 25px;
+         color: white;
+         transform: translateX(-150px);
+     }
+
+     .open{
+        transform: translateX(0px) !important;
+     }
+
+ }

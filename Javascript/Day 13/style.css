@@ -1,0 +1,96 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body{
+    background: black;
+}
+
+.container{
+    min-height: calc(100vh - 58px);
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+}
+
+.digital{
+    width: min(100%, 620px);
+    padding: 58px 42px 42px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(35, 36, 54, 0.94), rgba(24, 25, 39, 0.94));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.eyebrow{
+    margin-bottom: 25px;
+    color: #a49bda;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.time{
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 7px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.time > span:not(.separator):not(.period){
+    font-size: clamp(3.8rem, 11vw, 6.5rem);
+    font-weight: 300;
+    letter-spacing: -0.07em;
+    line-height: 1;
+}
+
+.separator{
+    color: #8e83d7;
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 200;
+}
+
+.time .seconds, #hours, #minutes{
+    color: #aaa4d7;
+}
+
+.period{
+    margin-left: 5px;
+    color: #aaa4d7;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.date{
+    margin-top: 21px;
+    color: #a7a8b8;
+    font-size: 1rem;
+}
+
+.status{
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 39px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    color: #a7a8b8;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.status-dot{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7be0ad;
+    box-shadow: 0 0 10px rgba(123, 224, 173, 0.7);
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeing Function</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <main class="container">
+        <section class="digital" aria-label="Digital clock">
+            <p class="eyebrow">YOUR LOCAL TIME</p>
+            <div class="time" role="timer" aria-live="off">
+                <span id="hours">00</span>
+                <span class="separator" aria-hidden="true">:</span>
+                <span id="minutes">00</span>
+                <span class="separator seconds-separator" aria-hidden="true">:</span>
+                <span id="seconds" class="seconds">00</span>
+                <span id="period" class="period"></span>
+            </div>
+            <p id="date" class="date"></p>
+            <div class="status"><span class="status-dot"></span> CLOCK IS RUNNING</div>
+        </section>
+    </main>
+
+
+</body>
+
+<script src="main.js"></script>
+
+</html>

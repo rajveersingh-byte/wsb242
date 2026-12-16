@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From in JavaScript</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        fieldset {
+            max-width: 1000px;
+            margin: auto;
+            padding: 25px;
+            line-height: 40px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+        }
+
+        input {
+            margin-left: 10px;
+            padding: 5px 8px;
+            border-radius: 10px;
+        }
+
+        input:focus {
+            border: 1px solid rgb(117, 117, 174);
+        }
+
+        button {
+            width: 100%;
+            padding: 8px 0px;
+            border-radius: 20px;
+            background: lavender;
+            border: none;
+            font-size: 18px;
+            transition: 0.5ms ease-in-out;
+        }
+
+        button:hover {
+            cursor: pointer;
+            transform: translateY(-3px);
+        }
+
+        .data-table {
+            max-width: 1000px;
+            margin: auto;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        h4 {
+            font-size: 22px;
+            text-align: center;
+            padding: 15px 0px;
+            font-weight: 500;
+        }
+
+        table {
+            max-width: 1000px;
+            border: 1px solid red;
+        }
+
+        table tr th,
+        table tbody tr td {
+            width: 167px;
+            text-align: center;
+        }
+
+        table tbody tr {
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div>
+        <form action="" class="form">
+            <fieldset>
+                <legend>Contact Form</legend>
+
+                <div>
+                    <label>Name</label>
+                    <input type="text" name="name" />
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input type="email" name="email" />
+                </div>
+
+                <div>
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" />
+                </div>
+
+                <div>
+                    <label>DOB</label>
+                    <input type="date" name="dob" />
+                </div>
+
+                <div>
+                    <label>Message </label><br>
+                    <textarea name="message"></textarea>
+                </div>
+
+                <button type="submit">Save</button>
+            </fieldset>
+        </form>
+    </div>
+
+
+    <div class="data-table">
+        <h4>User Data</h4>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>User Name</th>
+                    <th>User Email</th>
+                    <th>DOB</th>
+                    <th>Phone Number</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+
+            <tbody id="printTable"></tbody>
+        </table>
+    </div>
+
+</body>
+
+<script>
+
+    let formData = document.querySelector('.form');
+
+    let newArray = JSON.parse(localStorage.getItem('formData')) || [];
+
+
+  
+
+    // console.log(newArray);
+
+    formData.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        let name = e.target.name.value;
+        let email = e.target.email.value;
+        let phone = e.target.phone.value;
+        let dob = e.target.dob.value;
+        let message = e.target.message.value;
+
+
+        if (!name || !email || !phone) {
+            alert("Please Enter the require fields");
+        }
+
+        let obj = {
+            username: name,
+            useremai: email,
+            userphone: phone,
+            userdob: dob,
+            message: message
+        };
+
+        newArray.push(obj)
+
+        localStorage.setItem('formData', JSON.stringify(newArray));
+
+        e.target.reset();
+
+        DataPrint();
+
+    })
+
+
+    let DataPrint = () => {
+            
+        let printTable = document.getElementById('printTable');
+
+        printTable.innerHTML = "";
+
+        console.log(newArray)
+
+        newArray.forEach((res, index) => {
+            printTable.innerHTML += `
+            
+            <tr>
+                <td>${index+1}</td>
+                <td>${res.username}</td>
+                <td>${res.useremai}</td>
+                <td>${res.userdob}</td>
+                <td>${res.userphone}</td>
+                <td>${res.message}</td>
+            </tr>
+
+            `
+        });
+
+
+    }
+
+    DataPrint();
+
+
+
+</script>
+
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Picker in JavaScript</title>
+
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        .box {
+            max-width: 350px;
+            box-shadow: 0px 0px 10px #ccc;
+            text-align: center;
+            margin: auto;
+            margin-top: 100px;
+            line-height: 50px;
+        }
+
+        .colorpreview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            box-shadow: 0px 0px 10px #000;
+            margin: auto;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 48px;
+            border-radius: 20px;
+            background: white;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        #message{
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Color Picker</h2>
+
+        <div class="colorpreview"></div>
+
+        <input type="color" id="colorpicker" value="#ccc">
+
+        <p id="preview"></p>
+
+        <div>
+            <button onclick="colorcopy()">Color Copy</button>
+        </div>
+
+        <p id="message"></p>
+
+    </div>
+
+</body>
+
+<script>
+
+    let colorpicker = document.getElementById('colorpicker');
+    let preview = document.getElementById('preview');
+    let message = document.getElementById('message');
+    let colorpreview = document.querySelector('.colorpreview');
+
+    
+    colorpicker.addEventListener('input', function(){
+
+        let color = this.value;
+        colorpreview.style.background = color;
+
+        preview.innerHTML = color.toUpperCase();
+
+        message.innerHTML = "";
+
+    })
+
+    function colorcopy(){
+        navigator.clipboard.writeText(preview.innerHTML);
+
+        message.innerHTML = "Color Copy";
+    }
+
+</script>
+
+</html>

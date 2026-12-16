@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM in JS</title>
+
+    <style>
+
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        .model{
+            max-width: 500px;
+            box-shadow: 0px 0px 10px #ccc;
+            padding: 25px;
+            position: absolute;
+            left: 37%;
+            top: -40%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="model">
+        <h1>Welcome to WsCube Tech</h1>
+    </div>
+
+    <button onclick="model()">Call to Action</button>
+
+     <button onclick="revmodel()">remove model</button>
+
+</body>
+
+<script>
+
+function model() {
+    
+    let model = document.querySelector('.model');
+
+    model.style.top = "40%"
+
+}
+
+function revmodel() {
+    
+    let model = document.querySelector('.model');
+
+    model.style.top = "-40%"
+
+}
+
+
+</script>
+</html>
